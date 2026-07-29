@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement My Way - Ultimate Prep Suite</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111214'/><path d='M30 30 L55 50 L30 70' stroke='%23dc2626' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/><line x1='60' y1='70' x2='80' y2='70' stroke='%23dde0e6' stroke-width='12' stroke-linecap='round'/></svg>">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Smoky Background Overlay -->
+    <div class="smoke-container" id="smokeContainer"></div>
+
+    <!-- Lockout Fullscreen Modal (10 PM Question) -->
+    <div class="lockout-overlay hidden" id="lockoutOverlay">
+        <div class="lockout-card">
+            <div class="lockout-badge">
+                <i data-lucide="shield-alert" class="glow-icon"></i>
+                <span>ALERT</span>
+            </div>
+            <h1 class="lockout-question">Are you seriously trying for the placement?</h1>
+            <div class="lockout-buttons">
+                <button class="lockout-btn yes" id="lockoutYesBtn">
+                    <i data-lucide="check-circle-2"></i> YES, I AM
+                </button>
+                <button class="lockout-btn no" id="lockoutNoBtn">
+                    <i data-lucide="x-circle"></i> NO, I AM NOT
+                </button>
+            </div>
+            <p class="lockout-subtext">Everything is locked until you answer this question. Be honest with yourself.</p>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-area">
+                <i data-lucide="terminal" class="logo-icon"></i>
+                <span class="logo-text">PLACEMENT <span class="logo-accent">MY WAY</span></span>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="home">
+                <i data-lucide="home"></i> Home
+            </button>
+            <button class="tab-btn" data-tab="dsa">
+                <i data-lucide="code-2"></i> DSA
+            </button>
+            <button class="tab-btn" data-tab="questionnaire">
+                <i data-lucide="help-circle"></i> Questionnaire
+            </button>
+            <button class="tab-btn" data-tab="notes">
+                <i data-lucide="folder-open"></i> Notes
+            </button>
+            <button class="tab-btn" data-tab="placement">
+                <i data-lucide="briefcase"></i> Placement
+            </button>
+            <button class="tab-btn" data-tab="objectivity">
+                <i data-lucide="check-square"></i> Objectivity
+            </button>
+            <button class="tab-btn" data-tab="wakeup">
+                <i data-lucide="zap"></i> Wake Up
+            </button>
+        </nav>
+
+        <div class="header-right">
+            <button class="header-action-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+            <button class="header-action-btn" id="settingsBtn" title="Settings & API Configuration">
+                <i data-lucide="settings"></i>
+            </button>
+            <div class="time-widget" id="headerTime">12:00 PM</div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TAB 1: HOME -->
+        <section class="tab-content active" id="tab-home">
+            <!-- Quote Background Banner -->
+            <div class="home-quote-banner">
+                <span class="quote-tag-badge" id="quoteTagBadge">Military</span>
+                <blockquote id="dailyQuoteText">"The only easy day was yesterday."</blockquote>
+                <cite id="dailyQuoteAuthor">&mdash; US Navy SEALs</cite>
+                
+                <div class="quote-banner-controls">
+                    <button class="quote-ctrl-btn" id="shuffleQuoteBtn" title="Shuffle Quote">
+                        <i data-lucide="shuffle"></i>
+                    </button>
+                    <button class="quote-ctrl-btn" id="editQuoteBtn" title="Edit Quote">
+                        <i data-lucide="edit-3"></i>
+                    </button>
+                    <button class="quote-ctrl-btn" id="resetQuoteBtn" title="Reset to Library">
+                        <i data-lucide="rotate-ccw"></i>
+                    </button>
+                </div>
+
+                <div class="quote-edit-form hidden" id="quoteEditForm">
+                    <textarea id="editQuoteInput" placeholder="Enter custom quote here..."></textarea>
+                    <input type="text" id="editQuoteAuthorInput" placeholder="Author name...">
+                    <div class="form-actions">
+                        <button class="btn btn-sm btn-outline" id="cancelQuoteEdit">Cancel</button>
+                        <button class="btn btn-sm btn-primary" id="saveQuoteBtn">Save Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-grid">
+                <div class="home-left">
+                    <div class="stats-panel">
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper cyan-glow">
+                                <i data-lucide="check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-val" id="solvedQuestionsCount">0</span>
+                                <span class="stat-label">DSA Solved</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper green-glow">
+                                <i data-lucide="send"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-val" id="appliedCompaniesCount">0</span>
+                                <span class="stat-label">Companies Applied</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-right">
+                    <div class="goals-card">
+                        <div class="card-header-row">
+                            <h3><i data-lucide="target" class="inline-icon"></i> Goals Tracker</h3>
+                            <button class="btn btn-sm btn-primary" id="addGoalBtn">
+                                <i data-lucide="plus"></i> Add Goal
+                            </button>
+                        </div>
+                        <div class="goals-tabs">
+                            <button class="goal-tab active" data-goal-type="short">Short Term</button>
+                            <button class="goal-tab" data-goal-type="long">Long Term</button>
+                        </div>
+                        <div class="goals-stack-container">
+                            <div class="goals-stack" id="goalsStack">
+                                <div class="no-goals">No pending goals. Add some to stay focused!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: DSA -->
+        <section class="tab-content" id="tab-dsa">
+            <div class="dsa-layout">
+                <!-- Sidebar topics list -->
+                <aside class="dsa-sidebar">
+                    <div class="dsa-nav-toggle">
+                        <button class="dsa-nav-btn active" id="toggleDsaStructure">Structures</button>
+                        <button class="dsa-nav-btn" id="toggleDsaPattern">Patterns</button>
+                    </div>
+                    <div class="dsa-search-bar" style="display: flex; gap: 6px; align-items: center;">
+                        <div style="position: relative; flex: 1; display: flex; align-items: center;">
+                            <i data-lucide="search" style="position: absolute !important; left: 12px !important; top: 50% !important; transform: translateY(-50%) !important; width: 14px; height: 14px; color: var(--text-muted); pointer-events: none;"></i>
+                            <input type="text" id="dsaSearchInput" placeholder="Search topic or question..." style="padding-left: 36px; width: 100%; box-sizing: border-box; height: 38px;">
+                        </div>
+                        <button class="rec-apply-btn" id="aiSearchQBtn" title="Search/Generate question using AI" style="width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(220,38,38,0.1); border-color: rgba(220,38,38,0.25); color: var(--accent);">
+                            <i data-lucide="sparkles" style="width: 16px; height: 16px; position: static !important; transform: none !important; color: inherit !important; display: inline-block !important;"></i>
+                        </button>
+                    </div>
+                    <div class="dsa-topics-list" id="dsaTopicsList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </aside>
+
+                <!-- Topic content / Questions list -->
+                <div class="dsa-main-content">
+                    <div class="dsa-welcome" id="dsaWelcomeScreen">
+                        <i data-lucide="code" class="large-watermark"></i>
+                        <h2>Data Structures & Algorithms Tracker</h2>
+                        <p>Select a structure or problem-solving pattern from the sidebar to view, add, or practice questions.</p>
+                    </div>
+
+                    <div class="dsa-topic-view hidden" id="dsaTopicView">
+                        <div class="topic-header">
+                            <div>
+                                <h2 id="currentTopicName">Arrays</h2>
+                                <p id="currentTopicCategory">Data Structure</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 6px; background: var(--bg-card); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+                                    <label for="dsaLangSelect" style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Language:</label>
+                                    <select id="dsaLangSelect" style="background: transparent; border: none; color: var(--text-primary); font-size: 0.78rem; font-weight: 600; cursor: pointer; outline: none; padding-right: 4px;">
+                                        <option value="C++" style="background: var(--bg-card); color: var(--text-primary);">C++</option>
+                                        <option value="Python" style="background: var(--bg-card); color: var(--text-primary);">Python</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-outline" id="aiSuggestQuestionsBtn">
+                                    <i data-lucide="sparkles"></i> AI Suggest
+                                </button>
+                                <button class="btn btn-primary" id="addNewQuestionBtn">
+                                    <i data-lucide="plus-circle"></i> Add Question
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="questions-list-wrapper">
+                            <div class="questions-accordion" id="questionsAccordion">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: QUESTIONNAIRE -->
+        <section class="tab-content" id="tab-questionnaire">
+            <div class="questionnaire-layout">
+                <aside class="q-sidebar">
+                    <h3>Categories</h3>
+                    <div class="q-nav-list">
+                        <button class="q-nav-item active" data-q-tab="core">
+                            <i data-lucide="book-open"></i> Core Subjects
+                        </button>
+                        <button class="q-nav-item" data-q-tab="webtech">
+                            <i data-lucide="globe"></i> Web Technologies
+                        </button>
+                        <button class="q-nav-item" data-q-tab="jd">
+                            <i data-lucide="file-text"></i> Job Description Based
+                        </button>
+                    </div>
+                </aside>
+
+                <div class="q-main">
+                    <!-- Core Subjects Form -->
+                    <div class="q-panel active" id="q-panel-core">
+                        <h2>Core Subjects Questions Generator</h2>
+                        <p class="panel-desc">Generate placement interview questions for core computer science subjects.</p>
+                        <div class="form-group">
+                            <label for="coreSubjectSelect">Select or Enter Core Subject</label>
+                            <div class="custom-combobox">
+                                <select id="coreSubjectSelect">
+                                    <option value="Operating Systems">Operating Systems</option>
+                                    <option value="Database Management Systems">Database Management Systems</option>
+                                    <option value="Computer Networks">Computer Networks</option>
+                                    <option value="Object Oriented Programming">Object Oriented Programming (OOPs)</option>
+                                    <option value="System Design">System Design</option>
+                                    <option value="custom">-- Custom Subject --</option>
+                                </select>
+                                <input type="text" id="coreSubjectCustomInput" class="hidden" placeholder="Enter custom subject name...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="coreQuestionCount">Number of Questions</label>
+                            <input type="number" id="coreQuestionCount" value="10" min="1" max="100">
+                        </div>
+                        <button class="btn btn-primary" id="generateCoreQuestionsBtn">
+                            <i data-lucide="sparkles"></i> Generate Questions
+                        </button>
+                    </div>
+
+                    <!-- Web Tech Form -->
+                    <div class="q-panel" id="q-panel-webtech">
+                        <h2>Web Technologies Questions Generator</h2>
+                        <p class="panel-desc">Generate placement interview questions for web stacks and technologies.</p>
+                        <div class="form-group">
+                            <label for="webtechSelect">Select or Enter Web Technology</label>
+                            <div class="custom-combobox">
+                                <select id="webtechSelect">
+                                    <option value="React">React.js</option>
+                                    <option value="NodeJS">Node.js & Express</option>
+                                    <option value="JavaScript">JavaScript (ES6+)</option>
+                                    <option value="CSS">CSS3, Flexbox, Grid</option>
+                                    <option value="TypeScript">TypeScript</option>
+                                    <option value="SQL / NoSQL Databases">SQL / NoSQL Databases</option>
+                                    <option value="custom">-- Custom Tech --</option>
+                                </select>
+                                <input type="text" id="webtechCustomInput" class="hidden" placeholder="Enter custom technology...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="webtechQuestionCount">Number of Questions</label>
+                            <input type="number" id="webtechQuestionCount" value="10" min="1" max="100">
+                        </div>
+                        <button class="btn btn-primary" id="generateWebtechQuestionsBtn">
+                            <i data-lucide="sparkles"></i> Generate Questions
+                        </button>
+                    </div>
+
+                    <!-- Job Description Form -->
+                    <div class="q-panel" id="q-panel-jd">
+                        <h2>Job Description Based Questions Generator</h2>
+                        <p class="panel-desc">Paste the job description of a company to extract custom interview questions for that role.</p>
+                        <div class="form-group">
+                            <label for="jdCompanyName">Company Name (Optional)</label>
+                            <input type="text" id="jdCompanyName" placeholder="e.g. Google, Stripe...">
+                        </div>
+                        <div class="form-group">
+                            <label for="jdTextInput">Job Description Text</label>
+                            <textarea id="jdTextInput" placeholder="Paste the job description or role requirements here..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="jdQuestionCount">Number of Questions</label>
+                            <input type="number" id="jdQuestionCount" value="10" min="1" max="100">
+                        </div>
+                        <button class="btn btn-primary" id="generateJdQuestionsBtn">
+                            <i data-lucide="sparkles"></i> Generate Questions
+                        </button>
+                    </div>
+
+                    <!-- Generation Output Area -->
+                    <div class="q-output-container hidden" id="qOutputContainer">
+                        <div class="output-header">
+                            <h3 id="qOutputTitle">Generated Questions</h3>
+                            <button class="btn btn-sm btn-outline" id="saveAllToNotesBtn">
+                                <i data-lucide="folder-plus"></i> Save All to Notes
+                            </button>
+                        </div>
+                        <div class="api-key-warning hidden" id="apiKeyWarning">
+                            <i data-lucide="alert-triangle"></i>
+                            <span>Using mock question generator. Enter your Groq API key in Settings for real AI generation.</span>
+                        </div>
+                        <div class="loader-spinner hidden" id="qLoader">
+                            <div class="spinner"></div>
+                            <span class="loader-text">Analyzing topics & generating placement questions...</span>
+                        </div>
+                        <div class="questions-answers-list" id="qAnswersList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: NOTES -->
+        <section class="tab-content" id="tab-notes">
+            <div class="notes-layout">
+                <div class="notes-folders-pane">
+                    <div class="pane-header">
+                        <h3>Folders</h3>
+                        <button class="icon-action-btn" id="createFolderBtn" title="Create Folder">
+                            <i data-lucide="folder-plus"></i>
+                        </button>
+                    </div>
+                    <div class="folders-list" id="notesFoldersList">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <div class="notes-main-pane">
+                    <div class="notes-welcome" id="notesWelcomeScreen">
+                        <i data-lucide="sticky-note" class="large-watermark"></i>
+                        <h2>Study Notes & Lecture Tracker</h2>
+                        <p>Create or select a folder to manage your documents, Google Drive links, and lectures list.</p>
+                    </div>
+
+                    <div class="folder-view hidden" id="folderViewPane">
+                        <div class="folder-header">
+                            <div>
+                                <h2 id="currentFolderName">Core Subjects</h2>
+                                <span class="badge" id="notesCountBadge">0 files</span>
+                            </div>
+                            <div class="folder-actions">
+                                <button class="btn btn-outline" id="addLectureBtn">
+                                    <i data-lucide="video"></i> Add Lecture
+                                </button>
+                                <button class="btn btn-primary" id="uploadNoteBtn">
+                                    <i data-lucide="plus"></i> Add Note Link
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Main Folder Grid -->
+                        <div class="folder-content-split">
+                            <!-- Notes Links list -->
+                            <div class="notes-links-section">
+                                <h3>Document & Notes Links</h3>
+                                <div class="notes-grid" id="notesGrid">
+                                    <!-- Dynamic note cards -->
+                                </div>
+                            </div>
+
+                            <!-- Lectures Checklist Section -->
+                            <div class="lectures-section">
+                                <h3>Lectures Checklist</h3>
+                                <div class="lectures-list" id="lecturesList">
+                                    <!-- Dynamic checklist items -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: PLACEMENT -->
+        <section class="tab-content" id="tab-placement">
+            <div class="placement-layout">
+                <!-- Analytics Dashboard Row -->
+                <div class="placement-dashboard">
+                    <div class="dash-stat">
+                        <span class="dash-stat-val" id="placementTotalApplied">0</span>
+                        <span class="dash-stat-lbl">Total Applied</span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat-val" id="placementPendingReplies">0</span>
+                        <span class="dash-stat-lbl">Pending Review</span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat-val" id="placementReplied">0</span>
+                        <span class="dash-stat-lbl">Replied / Interviews</span>
+                    </div>
+                    <div class="dash-stat progress-stat">
+                        <div class="progress-info">
+                            <span>Applied This Week</span>
+                            <span id="weeklyProgressText">0 / 5</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="weeklyProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="placement-header-row">
+                    <h2>Job Application Tracker</h2>
+                    <div class="header-row-actions">
+                        <button class="btn btn-outline" id="fetchRecommendedJobsBtn">
+                            <i data-lucide="wand-2"></i> AI Job Recommendations
+                        </button>
+                        <button class="btn btn-primary" id="addCompanyBtn">
+                            <i data-lucide="plus"></i> Log Application
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanban-like columns -->
+                <div class="placement-columns">
+                    <div class="placement-column">
+                        <div class="column-header status-applied">
+                            <i data-lucide="send"></i>
+                            <span>Applied (Active)</span>
+                        </div>
+                        <div class="company-cards-list" id="colAppliedCompanies">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="placement-column">
+                        <div class="column-header status-pending">
+                            <i data-lucide="clock"></i>
+                            <span>Pending Details</span>
+                        </div>
+                        <div class="company-cards-list" id="colPendingCompanies">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="placement-column">
+                        <div class="column-header status-recommended">
+                            <i data-lucide="sparkles"></i>
+                            <span>AI Recommended Jobs</span>
+                        </div>
+                        <div class="company-cards-list" id="colRecommendedCompanies">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: OBJECTIVITY -->
+        <section class="tab-content" id="tab-objectivity">
+            <div class="objectivity-layout">
+                <!-- Config view -->
+                <div class="obj-config" id="objConfigView">
+                    <h2>Objective Type Mock Test</h2>
+                    <p class="panel-desc">Test your understanding with randomized single choice (MCQ), multiple select (MSQ), and True/False questions on any topic.</p>
+                    
+                    <div class="obj-form">
+                        <div class="form-group">
+                            <label for="objTopicSelect">Choose Topic</label>
+                            <select id="objTopicSelect">
+                                <option value="Operating Systems">Operating Systems</option>
+                                <option value="Computer Networks">Computer Networks</option>
+                                <option value="Database Management Systems">Database Management Systems</option>
+                                <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                                <option value="Javascript & Frontend Web">Javascript & Frontend Web</option>
+                                <option value="Computer Architecture">Computer Architecture</option>
+                                <option value="custom">-- Custom Topic --</option>
+                            </select>
+                        </div>
+                        <div class="form-group hidden" id="objCustomTopicGroup">
+                            <label for="objCustomTopicInput">Enter Custom Topic</label>
+                            <input type="text" id="objCustomTopicInput" placeholder="e.g. System Design, Cyber Security...">
+                        </div>
+                        <div class="form-group">
+                            <label for="objQuestionCount">Questions Count</label>
+                            <input type="number" id="objQuestionCount" value="10" min="5" max="30">
+                        </div>
+                        <button class="btn btn-primary btn-lg" id="startObjSessionBtn">
+                            <i data-lucide="play"></i> Start Practice Session
+                        </button>
+                    </div>
+
+                    <!-- History / Logs of previous sessions -->
+                    <div class="session-history-container">
+                        <h3>Session Logs</h3>
+                        <div class="history-table-wrapper">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Topic</th>
+                                        <th>Score</th>
+                                        <th>Accuracy</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="objSessionHistoryBody">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="4" class="no-history-placeholder">No test sessions completed yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Test view -->
+                <div class="obj-active-session hidden" id="objActiveSessionView">
+                    <div class="session-header">
+                        <div>
+                            <span class="session-topic-badge" id="activeSessionTopic">Operating Systems</span>
+                            <span class="session-timer" id="sessionTimerText">Time: 00:00</span>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-outline" id="pauseSessionBtn">Pause</button>
+                            <button class="btn btn-sm btn-danger" id="endSessionBtn">End Session</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-container">
+                        <!-- Progress bar indicators -->
+                        <div class="quiz-progress-indicators" id="quizIndicators">
+                            <!-- Dynamic blocks -->
+                        </div>
+
+                        <div class="question-display-card">
+                            <div class="q-type-badge" id="questionTypeBadge">MULTIPLE CHOICE</div>
+                            <h3 class="q-text-display" id="questionTextDisplay">Loading question...</h3>
+                            
+                            <div class="options-container" id="optionsDisplayContainer">
+                                <!-- Dynamic options list -->
+                            </div>
+
+                            <div class="explanation-box hidden" id="explanationBox">
+                                <h4 class="explanation-title">Explanation</h4>
+                                <p id="explanationText">This is a placeholder explaining the logic of the correct answer.</p>
+                            </div>
+
+                            <div class="question-card-footer">
+                                <span class="q-counter" id="questionCounterText">Question 1 of 10</span>
+                                <button class="btn btn-primary" id="submitAnswerBtn">Submit Answer</button>
+                                <button class="btn btn-primary hidden" id="nextQuestionBtn">Next Question <i data-lucide="arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 7: WAKE UP -->
+        <section class="tab-content" id="tab-wakeup">
+            <div class="wakeup-layout">
+                <div class="wakeup-config" id="wakeupConfigView">
+                    <div class="wakeup-branding">
+                        <i data-lucide="zap" class="wakeup-branding-icon"></i>
+                        <h2>Wake Up Brain Session</h2>
+                        <p class="branding-tag">Fire up your neural pathways! Solve as many mental arithmetic problems as you can before the timer runs out.</p>
+                    </div>
+
+                    <div class="wakeup-options">
+                        <div class="form-group">
+                            <label>Session Duration</label>
+                            <div class="duration-buttons">
+                                <button class="btn btn-outline active" data-duration="60">1 Minute</button>
+                                <button class="btn btn-outline" data-duration="120">2 Minutes</button>
+                                <button class="btn btn-outline" data-duration="300">5 Minutes</button>
+                                <button class="btn btn-outline" data-duration="custom">Custom</button>
+                            </div>
+                            <input type="number" id="customDurationInput" class="hidden duration-custom-field" placeholder="Duration in seconds..." min="10" max="1800">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Arithmetic Operations Included</label>
+                            <div class="ops-checkboxes">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="opAdd" checked>
+                                    <span class="checkmark"></span> 3-Digit Addition
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="opSub" checked>
+                                    <span class="checkmark"></span> 3-Digit Subtraction
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="opMul" checked>
+                                    <span class="checkmark"></span> 2-Digit Multiplication
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="opDiv">
+                                    <span class="checkmark"></span> Division (Simple)
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-lg full-width-btn" id="startWakeupSessionBtn">
+                            <i data-lucide="flame"></i> Ignite Brain Cells
+                        </button>
+                    </div>
+
+                    <div class="wakeup-scoreboard">
+                        <h3>Wake Up History Scoreboard</h3>
+                        <div class="history-table-wrapper">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Duration</th>
+                                        <th>Correct</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wakeupScoreboardBody">
+                                    <!-- Populated dynamically -->
+                                    <tr>
+                                        <td colspan="4" class="no-history-placeholder">No wake-up sessions completed yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Mental math screen -->
+                <div class="wakeup-active-session hidden" id="wakeupActiveSessionView">
+                    <div class="session-header">
+                        <div class="active-scores">
+                            <span class="score-pill score-correct"><i data-lucide="check"></i> <span id="mathCorrectVal">0</span></span>
+                            <span class="score-pill score-incorrect"><i data-lucide="x"></i> <span id="mathIncorrectVal">0</span></span>
+                        </div>
+                        <div class="math-session-timer" id="mathTimerDisplay">01:00</div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-outline" id="pauseMathBtn">Pause</button>
+                            <button class="btn btn-sm btn-danger" id="endMathBtn">End Session</button>
+                        </div>
+                    </div>
+
+                    <div class="math-problem-box" id="mathProblemBox">
+                        <div class="expression-display" id="mathExpressionDisplay">458 + 279</div>
+                        <div class="math-input-wrapper">
+                            <input type="number" id="mathAnswerInput" placeholder="Type answer..." autocomplete="off" autofocus>
+                        </div>
+                        <button class="btn btn-primary" id="submitMathBtn">Submit [Enter]</button>
+                    </div>
+
+                    <div class="game-paused-overlay hidden" id="gamePausedOverlay">
+                        <div class="paused-card">
+                            <h2>Session Paused</h2>
+                            <p>Take a breath. Press resume to continue the mental challenge.</p>
+                            <button class="btn btn-primary" id="resumeMathBtn">Resume Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay hidden" id="settingsModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i data-lucide="settings"></i> Application Settings</h2>
+                <button class="icon-action-btn" id="closeSettingsModalBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h3>Groq Cloud AI Setup</h3>
+                <p class="settings-helper-text">Enter your Groq API Key to enable real Llama 3.3 AI interview question generation, JD evaluation, and objectivity quiz generation.</p>
+                <div class="form-group">
+                    <label for="geminiApiKeyInput">Groq API Key</label>
+                    <input type="password" id="geminiApiKeyInput" placeholder="Enter gsk_... API key">
+                    <span class="api-key-status status-unconfigured" id="apiKeyStatus">Unconfigured (Using Offline Mock Data Mode)</span>
+                </div>
+
+                <hr class="settings-divider">
+
+                <h3>Lockout Overlay Simulation</h3>
+                <p class="settings-helper-text">Test the 10:00 PM lock screen functionality immediately by enabling the toggle below.</p>
+                <div class="form-group toggle-group">
+                    <label for="simulateLockoutToggle" class="toggle-label">
+                        <span>Force Lockout Screen (Simulate 10:00 PM)</span>
+                        <input type="checkbox" id="simulateLockoutToggle">
+                        <span class="toggle-switch"></span>
+                    </label>
+                </div>
+                
+                <hr class="settings-divider">
+
+                <h3>Appearance Settings</h3>
+                <p class="settings-helper-text">Adjust the transparency/opacity of the background wallpaper image.</p>
+                <div class="form-group">
+                    <label for="wallpaperOpacityInput" style="display:flex; justify-content:space-between; margin-bottom: 6px; font-weight:600;">
+                        <span>Background Wallpaper Opacity</span>
+                        <span id="wallpaperOpacityVal" style="color:var(--accent); font-family:var(--font-mono);">38%</span>
+                    </label>
+                    <input type="range" id="wallpaperOpacityInput" min="0" max="100" value="38" style="width: 100%; height: 6px; border-radius: 3px; cursor: pointer; accent-color: var(--accent);">
+                </div>
+                
+                <hr class="settings-divider">
+
+                <h3>Target Placement Profile</h3>
+                <div class="form-group">
+                    <label for="targetRoleInput">Target Role</label>
+                    <input type="text" id="targetRoleInput" placeholder="e.g. Frontend Developer, Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label for="targetWeeklyGoalInput">Weekly Application Goal</label>
+                    <input type="number" id="targetWeeklyGoalInput" value="5" min="1" max="50">
+                </div>
+
+                <hr class="settings-divider">
+
+                <div class="settings-actions">
+                    <button class="btn btn-outline" id="resetAllDataBtn">Reset All Local Storage Data</button>
+                    <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GENERAL MODALS FOR DATA ADDITION (DYNAMICALLY REUSED OR SPECIFIC) -->
+    
+    <!-- 1. Add Goal Modal -->
+    <div class="modal-overlay hidden" id="addGoalModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Preparation Goal</h2>
+                <button class="icon-action-btn" id="closeGoalModalBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="goalTitle">Goal Title</label>
+                    <input type="text" id="goalTitle" placeholder="e.g. Solve 5 Trees questions, Revise DBMS...">
+                </div>
+                <div class="form-group">
+                    <label for="goalDeadline">Deadline Date & Time</label>
+                    <input type="datetime-local" id="goalDeadline">
+                </div>
+                <div class="form-group">
+                    <label for="goalImportance">Importance Level</label>
+                    <select id="goalImportance">
+                        <option value="high">High Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                </div>
+                <div class="settings-actions">
+                    <button class="btn btn-outline" id="cancelGoalBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveGoalBtn">Add to Goal Stack</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Add DSA Question Modal -->
+    <div class="modal-overlay hidden" id="addDsaQuestionModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h2 id="dsaModalTitle">Add Question to Topic</h2>
+                <button class="icon-action-btn" id="closeDsaQuestionModalBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body scrollable-modal-body">
+                <div class="form-group">
+                    <label for="dsaQTitle">Question Title</label>
+                    <input type="text" id="dsaQTitle" placeholder="e.g. Reverse a Linked List, Subarray with given sum...">
+                </div>
+                <div class="form-group">
+                    <label for="dsaQDifficulty">Difficulty</label>
+                    <select id="dsaQDifficulty">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dsaQAttemptUrl">Practice Link / Platform URL (Optional)</label>
+                    <input type="url" id="dsaQAttemptUrl" placeholder="e.g. https://leetcode.com/problems/reverse-linked-list/">
+                </div>
+                <div class="form-group">
+                    <label for="dsaQTheory">Question Theory / Concept / Explanation</label>
+                    <textarea id="dsaQTheory" class="tall-textarea" placeholder="Provide description of the algorithm, edge cases, time/space complexity analysis..."></textarea>
+                </div>
+
+                <hr class="modal-divider">
+
+                <div class="modal-section-header">
+                    <h3>Solutions Manager</h3>
+                    <p class="settings-helper-text">You can add multiple solutions (Brute force, Better, Optimized). Each solution requires its own code implementation and explanation.</p>
+                </div>
+
+                <div class="solutions-inputs-list" id="solutionsInputsContainer">
+                    <!-- Dynamic solutions form inputs will be added here -->
+                </div>
+                
+                <button class="btn btn-outline btn-sm" id="addNewSolutionOptionBtn" style="margin-top: 10px;">
+                    <i data-lucide="plus"></i> Add Solution (Brute/Better/Optimized)
+                </button>
+
+                <hr class="modal-divider">
+
+                <div class="settings-actions">
+                    <button class="btn btn-outline" id="cancelDsaQuestionBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveDsaQuestionBtn">Save Question</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Add Note Link Modal -->
+    <div class="modal-overlay hidden" id="addNoteModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Study Note Link</h2>
+                <button class="icon-action-btn" id="closeNoteModalBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="noteTitle">Note Title</label>
+                    <input type="text" id="noteTitle" placeholder="e.g. Operating Systems Cheat Sheet">
+                </div>
+                <div class="form-group">
+                    <label for="noteDriveLink">Google Drive Link</label>
+                    <input type="url" id="noteDriveLink" placeholder="https://drive.google.com/file/d/...">
+                </div>
+                <div class="form-group">
+                    <label for="noteThumbnailUrl">Thumbnail Image URL (Optional)</label>
+                    <input type="url" id="noteThumbnailUrl" placeholder="Enter image URL, or leave blank to auto-generate a thumbnail placeholder">
+                </div>
+                <div class="settings-actions">
+                    <button class="btn btn-outline" id="cancelNoteBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveNoteBtn">Save Note Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Add Lecture Modal -->
+    <div class="modal-overlay hidden" id="addLectureModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Lecture to Watch</h2>
+                <button class="icon-action-btn" id="closeLectureModalBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="lectureTitle">Lecture Title</label>
+                    <input type="text" id="lectureTitle" placeholder="e.g. Dynamic Programming - Striver Lecture 1">
+                </div>
+                <div class="form-group">
+                    <label for="lectureLink">Video / Lecture Link (Optional)</label>
+                    <input type="url" id="lectureLink" placeholder="e.g. YouTube, Drive Link...">
+                </div>
+                <div class="settings-actions">
+                    <button class="btn btn-outline" id="cancelLectureBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveLectureBtn">Add Lecture</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Add Company Application Modal -->
+    <div class="modal-overlay hidden" id="addCompanyModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Log Company Application</h2>
+                <button class="icon-action-btn" id="closeCompanyModalBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="compName">Company Name</label>
+                    <input type="text" id="compName" placeholder="e.g. Microsoft, Google...">
+                </div>
+                <div class="form-group">
+                    <label for="compRole">Job Role</label>
+                    <input type="text" id="compRole" placeholder="e.g. SDE-1, Backend Intern...">
+                </div>
+                <div class="form-group">
+                    <label for="compCtc">CTC (Compensation) / Salary</label>
+                    <input type="text" id="compCtc" placeholder="e.g. 15 LPA, $100k...">
+                </div>
+                <div class="form-group">
+                    <label for="compLocation">Job Location</label>
+                    <input type="text" id="compLocation" placeholder="e.g. Bangalore, Remote, Seattle...">
+                </div>
+                <div class="form-group">
+                    <label for="compDate">Date of Application</label>
+                    <input type="date" id="compDate">
+                </div>
+                <div class="form-group">
+                    <label for="compPlatform">Application Platform</label>
+                    <select id="compPlatform">
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Indeed">Indeed</option>
+                        <option value="Internshala">Internshala</option>
+                        <option value="Company Website">Company Website</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Other">Other / Direct</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="compStatus">Application Status</label>
+                    <select id="compStatus">
+                        <option value="Pending" selected>Pending Details / Drafting</option>
+                        <option value="Applied">Applied (Already Filled)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="compJd">Job Description (JD) / Notes</label>
+                    <textarea id="compJd" placeholder="Paste JD highlights, interviewer names, or test deadlines..."></textarea>
+                </div>
+                <div class="settings-actions">
+                    <button class="btn btn-outline" id="cancelCompanyBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveCompanyBtn">Log Application</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
